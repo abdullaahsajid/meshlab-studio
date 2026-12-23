@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lab-bg: #0b0e14;
+  --color-panel: #121722;
+  --color-elevated: #1a2130;
+  --color-border-subtle: #232b3a;
+  --color-ink: #e6edf7;
+  --color-ink-muted: #8b9bb4;
+  --color-accent-cyan: #38bdf8;
+  --color-accent-amber: #f59e0b;
+  --color-accent-crimson: #ef4444;
+  --color-accent-emerald: #10b981;
+
+  --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #0b0e14;
+    color: #e6edf7;
+  }
+
+  * {
+    border-color: #232b3a;
+  }
+
+  /* Precision dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0b0e14;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #232b3a;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+  }
+}
+
+/* Precision electronics range input */
+input[type="range"].lab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 9999px;
+  background: #232b3a;
+  outline: none;
+}
+
+input[type="range"].lab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #38bdf8;
+  border: 2px solid #0b0e14;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
+  cursor: pointer;
+}
+
+input[type="range"].lab-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #38bdf8;
+  border: 2px solid #0b0e14;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
+  cursor: pointer;
+}
+
+@keyframes current-flow {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes overload-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.85));
+  }
+  50% {
+    opacity: 0.5;
+    filter: drop-shadow(0 0 10px rgba(239, 68, 68, 1));
+  }
+}
+
+@keyframes cell-flash {
+  0% {
+    background-color: rgba(56, 189, 248, 0.36);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.75);
+  }
+  100% {
+    background-color: rgba(56, 189, 248, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.2);
+  }
+}
+
+@keyframes bulb-flicker {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  35% {
+    opacity: 0.84;
+    transform: scale(0.985);
+  }
+  70% {
+    opacity: 0.96;
+    transform: scale(1.015);
+  }
+}
+
+.animate-current-flow {
+  animation-name: current-flow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.animate-overload-pulse {
+  animation: overload-pulse 0.95s ease-in-out infinite;
+}
+
+.animate-cell-flash {
+  animation: cell-flash 0.55s ease-out forwards;
+}
+
+.animate-bulb-flicker {
+  animation: bulb-flicker 0.45s ease-in-out infinite;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-current-flow,
+  .animate-overload-pulse,
+  .animate-cell-flash,
+  .animate-bulb-flicker {
+    animation: none !important;
+  }
+}
